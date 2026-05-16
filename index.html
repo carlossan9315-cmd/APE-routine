@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APE | Rutina de Resiliencia Fase 1</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --card-bg: #ffffff;
+            --border: #e0e0e0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1, h2 {
+            color: var(--primary);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+        .pain-scale {
+            display: flex;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-size: 0.9em;
+        }
+        .green { color: #27ae60; font-weight: bold; }
+        .yellow { color: #f39c12; font-weight: bold; }
+        .red { color: #c0392b; font-weight: bold; }
+        
+        .day-section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .exercise {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .exercise-header {
+            background: #fafafa;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .exercise-header:hover {
+            background: #f0f0f0;
+        }
+        .exercise-details {
+            padding: 15px;
+            display: none;
+            border-top: 1px solid var(--border);
+            font-size: 0.95em;
+        }
+        .tag {
+            background: var(--primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+        .caution {
+            background: #fdf2e9;
+            border-left: 4px solid var(--accent);
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>APE | Resiliencia Atlética</h1>
+        <p>Progresión: Calidad de movimiento > Control > Estabilidad > ROM > Carga</p>
+    </div>
+
+    <div class="pain-scale">
+        <div><span class="green">0-3 Verde:</span> Tolerable. Continúa.</div>
+        <div><span class="yellow">4-5 Amarillo:</span> Modifica carga/ROM.</div>
+        <div><span class="red">6+ Rojo:</span> Detente de inmediato.</div>
+    </div>
+
+    <!-- DIA 1 -->
+    <div class="day-section">
+        <h2>Día 1: Control Excéntrico (Foco: Rodilla y LCA)</h2>
+        <p>Preparación para las desaceleraciones del Ultimate Frisbee.</p>
+        
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex1')">
+                <span>1. Step-Downs Laterales en Caja</span>
+                <span>3 sets x 8 reps (por pierna)</span>
+            </div>
+            <div class="exercise-details" id="ex1">
+                <span class="tag">Objetivo: Control excéntrico del cuádriceps</span> <span class="tag">Progresión: ROM</span>
+                <p><strong>Ejecución:</strong> Párate en una caja baja (step). Baja lentamente la pierna libre hacia el suelo, tomando al menos 3 segundos en el descenso. Toca ligeramente el suelo con el talón y vuelve a subir.</p>
+                <p><strong>Sensación Correcta:</strong> Trabajo profundo en el cuádriceps y glúteo de la pierna de apoyo.</p>
+                <div class="caution"><strong>Precaución Rodilla:</strong> La rodilla no debe colapsar hacia adentro (valgo). Si hay dolor agudo, reduce la altura de la caja.</div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex2')">
+                <span>2. Puente de Glúteo a una Pierna</span>
+                <span>3 sets x 10 reps</span>
+            </div>
+            <div class="exercise-details" id="ex2">
+                <span class="tag">Objetivo: Activación de cadena posterior</span>
+                <p><strong>Ejecución:</strong> Acostado boca arriba, rodillas flexionadas. Levanta una pierna y empuja el suelo con el talón de la otra hasta extender la cadera por completo.</p>
+                <p><strong>Sensación Correcta:</strong> Contracción sólida en el glúteo, no en la espalda baja.</p>
+                <div class="caution"><strong>Precaución Lumbar:</strong> Evita arquear la espalda baja en el tope del movimiento; el movimiento proviene solo de la cadera.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 2 -->
+    <div class="day-section">
+        <h2>Día 2: Estabilidad Escapular (Foco: Hombro y Escalada)</h2>
+        <p>Soporte para tracciones y lanzamientos balísticos.</p>
+        
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex3')">
+                <span>1. Retracciones Escapulares Colgado (Scap Pull-ups)</span>
+                <span>3 sets x 8-10 reps</span>
+            </div>
+            <div class="exercise-details" id="ex3">
+                <span class="tag">Objetivo: Estabilidad escapulotorácica</span> <span class="tag">Equipamiento: Barra</span>
+                <p><strong>Ejecución:</strong> Cuélgate de una barra. Sin flexionar los codos, deprime y junta las escápulas (como si escondieras el cuello). Sostén 2 segundos y relaja de forma controlada.</p>
+                <p><strong>Sensación Correcta:</strong> Activación en la parte media/baja de la espalda.</p>
+                <div class="caution"><strong>Precaución Hombro:</strong> Si colgarte genera pellizco en el hombro, cambia a retracciones con liga (Band Pull-aparts).</div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex4')">
+                <span>2. Push-up Plus (Flexiones con Protracción)</span>
+                <span>3 sets x 10 reps</span>
+            </div>
+            <div class="exercise-details" id="ex4">
+                <span class="tag">Objetivo: Salud del serrato anterior</span>
+                <p><strong>Ejecución:</strong> Posición de plancha o flexión (puede ser con rodillas apoyadas). Haz la flexión normal, y al subir, empuja el suelo "alejándolo" de ti para redondear ligeramente la parte alta de la espalda.</p>
+                <p><strong>Sensación Correcta:</strong> Trabajo en el pecho y activación debajo de las axilas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 3 -->
+    <div class="day-section">
+        <h2>Día 3: Higiene Lumbar y Core (Foco: Hernia Discal)</h2>
+        <p>Restauración tras estar sentado y anti-rotación para el torso.</p>
+        
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex5')">
+                <span>1. Press Pallof con Banda</span>
+                <span>3 sets x 10 reps (por lado)</span>
+            </div>
+            <div class="exercise-details" id="ex5">
+                <span class="tag">Objetivo: Anti-rotación del Core</span> <span class="tag">Equipamiento: Ligas</span>
+                <p><strong>Ejecución:</strong> Amarra una liga a un poste. Párate de lado, sostén la liga en el centro del pecho. Empuja la liga hacia adelante hasta extender los brazos y resiste la fuerza que intenta rotar tu torso.</p>
+                <p><strong>Sensación Correcta:</strong> Tensión profunda en el abdomen oblicuo resistiendo el giro.</p>
+                <div class="caution"><strong>Precaución Lumbar:</strong> Mantén la pelvis neutra y los glúteos contraídos para proteger los discos.</div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <div class="exercise-header" onclick="toggleDetails('ex6')">
+                <span>2. Transiciones de Cadera 90/90</span>
+                <span>2 sets x 6 transiciones (lentas)</span>
+            </div>
+            <div class="exercise-details" id="ex6">
+                <span class="tag">Objetivo: Movilidad de cadera</span>
+                <p><strong>Ejecución:</strong> Sentado en el suelo, coloca ambas piernas en ángulos de 90 grados. Rota lentamente las caderas para cambiar de lado, intentando mantener el torso erguido.</p>
+                <p><strong>Sensación Correcta:</strong> Estiramiento profundo en las caderas, liberando tensión de la espalda baja.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(id) {
+            var el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
