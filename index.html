@@ -3,463 +3,627 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APE | Sistema de Resiliencia Atlética</title>
+    <title>APE | Adaptive Performance Engine</title>
     <style>
+        /* TOKENS OFICIALES APE */
         :root {
-            --bg-color: #f5f7fa;
-            --text-color: #2c3e50;
-            --primary: #1a252f;
-            --primary-light: #34495e;
-            --accent: #d35400;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --green: #27ae60;
-            --yellow: #f39c12;
-            --red: #c0392b;
+            --ape-color-primary: #163B65;
+            --ape-color-primary-light: #3B82F6;
+            --ape-bg-main: #F8FAFC;
+            --ape-bg-card: #FFFFFF;
+            --ape-border-soft: #E5E7EB;
+            --ape-text-primary: #111827;
+            --ape-text-secondary: #6B7280;
+            --ape-font-primary: "SF Pro Display", "Inter", sans-serif;
+            --ape-radius-card: 20px;
+            --ape-radius-button: 18px;
+            --ape-radius-secondary: 16px;
+            --ape-shadow-soft: 0 6px 20px rgba(15, 23, 42, 0.06);
+            --ape-transition-fast: 150ms ease-out;
         }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.5;
-            padding: 15px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: var(--primary);
-            color: white;
-            border-radius: 10px;
-        }
-        .header h1 { margin: 0; font-size: 1.6rem; }
-        .header p { margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.8; }
-        
-        /* Sistema de Pestañas */
-        .tabs {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 10px 5px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            text-align: center;
-            background: #e2e8f0;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            color: var(--primary-light);
-            transition: all 0.2s ease;
-        }
-        .tab-btn.active {
-            background: var(--accent);
-            color: white;
-        }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
 
-        /* Tarjetas de Alerta y Reglas */
-        .alert-box {
-            background: var(--card-bg);
-            border-left: 4px solid var(--yellow);
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            font-size: 0.85rem;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .pain-scale {
+
+        body {
+            font-family: var(--ape-font-primary);
+            background-color: var(--ape-bg-main);
+            color: var(--ape-text-primary);
+            max-width: 430px; /* Diseño estricto iPhone-first */
+            margin: 0 auto;
+            padding: 20px 15px 100px 15px; /* Espacio para nav inferior */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        .app-header {
+            margin-bottom: 20px;
+            padding: 10px 5px 5px 5px;
+        }
+        .app-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ape-color-primary);
+            letter-spacing: -0.5px;
+        }
+        .app-header p {
+            font-size: 14px;
+            color: var(--ape-text-secondary);
+            margin-top: 4px;
+        }
+
+        /* NAVEGACIÓN FIJA INFERIOR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--ape-border-soft);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 10px 24px 10px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            font-family: var(--ape-font-primary);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ape-text-secondary);
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--ape-radius-button);
+            transition: var(--ape-transition-fast);
+            min-height: 44px; /* Ergonomía táctil */
+        }
+        .nav-btn.active {
+            color: var(--ape-bg-card);
+            background-color: var(--ape-color-primary);
+        }
+
+        /* MANEJO DE VISTAS PRINCIPALES */
+        .tab-view {
+            display: none;
+        }
+        .tab-view.active {
+            display: block;
+        }
+
+        /* SELECTOR DE DÍA HORIZONTAL */
+        .day-selector {
             display: flex;
             justify-content: space-between;
-            background: #edf2f7;
-            padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
+            background-color: var(--ape-bg-card);
+            padding: 8px;
+            border-radius: var(--ape-radius-secondary);
+            margin-bottom: 16px;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        }
+        .day-tab {
+            background: none;
+            border: none;
+            font-family: var(--ape-font-primary);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ape-text-secondary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--ape-transition-fast);
+        }
+        .day-tab.active {
+            background-color: var(--ape-color-primary-light);
+            color: #FFFFFF;
         }
 
-        /* Secciones y Ejercicios */
-        .section-title {
-            font-size: 1.2rem;
-            color: var(--primary);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 5px;
-            margin-top: 15px;
-            margin-bottom: 10px;
+        /* FILTRADO DE TARJETAS DE DÍA */
+        .day-card {
+            display: none;
         }
-        .exercise-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        .day-card.active {
+            display: block;
         }
-        .exercise-header {
-            background: #fafbfc;
-            padding: 12px 15px;
-            cursor: pointer;
+
+        /* TARJETAS ESTILO PREMIUM */
+        .card {
+            background-color: var(--ape-bg-card);
+            border-radius: var(--ape-radius-card);
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--ape-shadow-soft);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .day-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .day-full-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ape-color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .day-badge {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background-color: var(--ape-border-soft);
+            color: var(--ape-color-primary);
+        }
+        .day-badge.sport {
+            background-color: #EBF8FF;
+            color: var(--ape-color-primary-light);
+        }
+        .day-badge.rest {
+            background-color: #F0FDF4;
+            color: #15803D;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--ape-text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* ACORDEÓN DE EJERCICIOS CON CLASES DE ESTADO */
+        .exercise-item {
+            border-top: 1px solid var(--ape-border-soft);
+            padding: 16px 0;
+        }
+        .exercise-item:first-of-type {
+            border-top: none;
+            padding-top: 5px;
+        }
+        .exercise-trigger {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-        .exercise-header:hover { background: #f1f5f9; }
-        .exercise-details {
-            padding: 15px;
-            display: none;
-            border-top: 1px solid var(--border);
-            font-size: 0.85rem;
-            background: #fff;
-        }
-        .tag-container {
-            margin-bottom: 8px;
-        }
-        .tag {
-            background: #edf2f7;
-            color: var(--primary-light);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.75rem;
+            cursor: pointer;
             font-weight: 600;
-            margin-right: 4px;
-            display: inline-block;
+            font-size: 15px;
+            color: var(--ape-text-primary);
         }
-        .tag.alert-tag {
-            background: #fff5f5;
-            color: var(--red);
-            border: 1px solid #fed7d7;
+        .exercise-meta {
+            font-size: 13px;
+            color: var(--ape-color-primary-light);
+            font-weight: 600;
         }
-        .instruction-block {
-            margin-top: 8px;
-            padding-left: 12px;
-            border-left: 2px solid #cbd5e0;
+        
+        /* Modificación crítica de estabilidad interactiva */
+        .exercise-details {
+            display: none;
+            padding-top: 12px;
+            font-size: 14px;
+            color: var(--ape-text-secondary);
+            line-height: 1.6;
+        }
+        .exercise-details.active {
+            display: block; /* Controlado de forma segura por JS */
+        }
+        
+        .exercise-details strong {
+            color: var(--ape-text-primary);
+        }
+        .cue-box {
+            background-color: var(--ape-bg-main);
+            border-radius: var(--ape-radius-secondary);
+            padding: 14px;
+            margin-top: 10px;
+            font-size: 13px;
+            border-left: 3px solid var(--ape-color-primary);
+        }
+
+        /* LISTAS */
+        .bullet-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .bullet-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--ape-text-secondary);
+            line-height: 1.5;
+        }
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: var(--ape-color-primary-light);
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>APE | Resiliencia Adaptativa</h1>
-        <p>Enfoque Clínico-Deportivo • Fase 2 Ajustada</p>
-    </div>
+    <header class="app-header">
+        <h1>APE</h1>
+        <p>Entrenamiento Adaptativo Inteligente</p>
+    </header>
 
-    <div class="pain-scale">
-        <span style="color: var(--green);">0-3 Verde: Ok</span>
-        <span style="color: var(--yellow);">4-5 Amarillo: Carga/ROM abajo</span>
-        <span style="color: var(--red);">6+ Rojo: Detener sesión</span>
-    </div>
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showMainTab('semana', this)">Calendario</button>
+        <button class="nav-btn" onclick="showMainTab('calentamientos', this)">Calentamiento</button>
+        <button class="nav-btn" onclick="showMainTab('descompresion', this)">Descompresión</button>
+    </nav>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('fuerza')">1. Fuerza (3 Días)</button>
-        <button class="tab-btn" onclick="switchTab('calentamiento')">2. Calentamientos</button>
-        <button class="tab-btn" onclick="switchTab('vuelta-calma')">3. Descompresión</button>
-    </div>
-
-    <div id="fuerza" class="tab-content active">
-        <div class="alert-box">
-            <strong>Regla de Autorregulación (RPE 8):</strong> Utiliza cargas ligeras/moderadas. Cada serie debe finalizar sintiendo que podías realizar exactamente 2 repeticiones más con técnica impecable. ¡Cero fallos musculares para proteger los tejidos lesionados!
-        </div>
-
-        <h2 class="section-title">Día 1: Dominancia de Cadera y Empuje</h2>
+    <div id="semana" class="tab-view active">
         
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d1-e1')">
-                <span>1. Hip Thrust con Mancuerna Ligera</span>
-                <span>4 x 6-8 reps</span>
-            </div>
-            <div class="exercise-details" id="d1-e1">
-                <div class="tag-container">
-                    <span class="tag">Foco: Glúteo e Isquiotibiales (Protección LCA)</span>
-                    <span class="tag alert-tag">Sustituye al Peso Muerto Rumano</span>
+        <div class="day-selector">
+            <button class="day-tab active" onclick="switchDay('day-lunes', this)">L</button>
+            <button class="day-tab" onclick="switchDay('day-martes', this)">M</button>
+            <button class="day-tab" onclick="switchDay('day-miercoles', this)">M</button>
+            <button class="day-tab" onclick="switchDay('day-jueves', this)">J</button>
+            <button class="day-tab" onclick="switchDay('day-viernes', this)">V</button>
+            <button class="day-tab" onclick="switchDay('day-sabado', this)">S</button>
+            <button class="day-tab" onclick="switchDay('day-domingo', this)">D</button>
+        </div>
+
+        <div id="day-lunes" class="day-card active">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Lunes</h2>
+                    <span class="day-badge sport">Deporte</span>
                 </div>
-                <p><strong>Ejecución:</strong> Apoya la espalda alta en un banco o caja de step-up. Coloca una mancuerna ligera sobre la pelvis. Empuja con los talones para elevar la cadera hasta alinear el torso con los muslos.</p>
-                <p class="instruction-block"><strong>Ventaja Biomecánica:</strong> El vector de fuerza es horizontal, lo que reduce la carga de compresión vertical sobre la hernia lumbar a cero.</p>
+                <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--ape-color-primary);">Ultimate Frisbee</h3>
+                <p class="card-subtitle">Partido nocturno de alta intensidad.</p>
+                <p style="font-size:14px; color:var(--ape-text-secondary); border-top: 1px solid var(--ape-border-soft); padding-top: 12px;">
+                    Usa el protocolo específico en la pestaña de <strong>Calentamiento</strong> antes de ingresar a la cancha.
+                </p>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d1-e2')">
-                <span>2. Press de Banca con Mancuernas</span>
-                <span>4 x 6 reps</span>
-            </div>
-            <div class="exercise-details" id="d1-e2">
-                <div class="tag-container">
-                    <span class="tag">Foco: Pectoral / Tríceps</span>
-                    <span class="tag">Estabilidad de Hombro</span>
+        <div id="day-martes" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Martes</h2>
+                    <span class="day-badge">Fuerza</span>
                 </div>
-                <p><strong>Ejecución:</strong> Acostado boca arriba en un banco plano. Baja las mancuernas de forma controlada manteniendo los codos en un ángulo de 45 grados respecto a tus costillas (evita abrirlos en "T").</p>
-                <p class="instruction-block"><strong>Cue Técnico:</strong> Al bajar, imagina que juntas activamente las escápulas contra el banco para mantener la cabeza del húmero estable y centrada.</p>
+                <p class="card-subtitle">Enfoque en empuje y soporte posterior sin compresión lumbar.</p>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('m-e1')">
+                        <span>1. Hip Thrust con Mancuerna</span>
+                        <span class="exercise-meta">4 x 6-8 reps</span>
+                    </div>
+                    <div class="exercise-details" id="m-e1">
+                        <p><strong>Ejecución:</strong> Apoya la espalda alta en un banco o caja de step-up. Eleva la cadera empujando firmemente con los talones hasta alinear el torso con tus muslos.</p>
+                        <div class="cue-box"><strong>Razón Biomecánica:</strong> Cero compresión vertical sobre la hernia discal. Máxima activación de isquiotibiales y glúteos para dar estabilidad trasera a tu LCA.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('m-e2')">
+                        <span>2. Press de Banca con Mancuernas</span>
+                        <span class="exercise-meta">4 x 6 reps</span>
+                    </div>
+                    <div class="exercise-details" id="m-e2">
+                        <p><strong>Ejecución:</strong> Acostado boca arriba en un banco plano. Baja las mancuernas de forma controlada manteniendo los codos a 45 grados respecto a las costillas.</p>
+                        <div class="cue-box"><strong>Criterio Técnico:</strong> Junta activamente las escápulas contra el banco al descender para centrar y proteger la articulación del hombro.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('m-e3')">
+                        <span>3. Desplantes Reversos</span>
+                        <span class="exercise-meta">3 x 8 reps/pierna</span>
+                    </div>
+                    <div class="exercise-details" id="m-e3">
+                        <p><strong>Ejecución:</strong> Da un paso controlado hacia atrás descendiendo la rodilla posterior. Mantén la rodilla delantera alineada de forma recta con tu tobillo.</p>
+                        <div class="cue-box"><strong>Nota de Seguridad:</strong> El vector de movimiento hacia atrás minimiza las fuerzas de cizallamiento en la rótula, protegiendo tus meniscos.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('m-e4')">
+                        <span>4. Isométrico en Banco Romano</span>
+                        <span class="exercise-meta">3 x 30-45 seg</span>
+                    </div>
+                    <div class="exercise-details" id="m-e4">
+                        <p><strong>Ejecución:</strong> Sostén una postura estática en línea recta desde tus talones hasta la cabeza en el banco romano. Mantén el abdomen y glúteos compactos.</p>
+                        <div class="cue-box"><strong>Protección Lumbar:</strong> Fuerza pura de la cadena posterior sin realizar movimientos dinámicos de flexión o extensión en los discos.</div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d1-e3')">
-                <span>3. Desplantes (Lunges) Reversos</span>
-                <span>3 x 8 reps/pierna</span>
-            </div>
-            <div class="exercise-details" id="d1-e3">
-                <div class="tag-container">
-                    <span class="tag">Foco: Cuádriceps / Glúteo</span>
-                    <span class="tag">Control Unilateral</span>
+        <div id="day-miercoles" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Miércoles</h2>
+                    <span class="day-badge sport">Deporte</span>
                 </div>
-                <p><strong>Ejecución:</strong> De pie, da un paso controlado hacia atrás y baja la rodilla posterior con cuidado. Mantén la rodilla delantera alineada verticalmente con tu tobillo (que no se desvíe hacia adentro).</p>
-                <p class="instruction-block"><strong>Nota de Seguridad:</strong> Ir hacia atrás reduce las fuerzas de cizallamiento en la rótula en comparación con los desplantes frontales, protegiendo tus meniscos.</p>
+                <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--ape-color-primary);">Escalada Ligera</h3>
+                <p class="card-subtitle">Bouldering técnico / Intensidad moderada o baja.</p>
+                <p style="font-size:14px; color:var(--ape-text-secondary); border-top: 1px solid var(--ape-border-soft); padding-top: 12px;">
+                    Permite un descanso de impacto total a la rodilla, espaciando el esfuerzo mecánico entre las sesiones de fuerza.
+                </p>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d1-e4')">
-                <span>4. Isométrico en Banco Romano (Extensión)</span>
-                <span>3 x 30-45 seg</span>
-            </div>
-            <div class="exercise-details" id="d1-e4">
-                <div class="tag-container">
-                    <span class="tag">Foco: Core Posterior Estático</span>
-                    <span class="tag alert-tag">Protección de Hernia</span>
+        <div id="day-jueves" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Jueves</h2>
+                    <span class="day-badge">Fuerza</span>
                 </div>
-                <p><strong>Ejecución:</strong> Colócate en el banco romano, pero en lugar de subir y bajar dinámicamente, sostén una posición de línea recta fija desde tus talones hasta la cabeza.</p>
-                <p class="instruction-block"><strong>¿Por qué?:</strong> Activa intensamente los erectores espinales y glúteos de forma estática, eliminando el movimiento de flexión/extensión del disco lumbar bajo carga.</p>
+                <p class="card-subtitle">Soporte superior, fuerza unilateral y tracción específica.</p>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('j-e1')">
+                        <span>1. Dominadas Asistidas o Libres</span>
+                        <span class="exercise-meta">4 x 6 reps</span>
+                    </div>
+                    <div class="exercise-details" id="j-e1">
+                        <p><strong>Ejecución:</strong> Inicia cada repetición deprimiendo las escápulas (jalando los hombros lejos de las orejas) antes de flexionar los brazos. Sube sin balanceos.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('j-e2')">
+                        <span>2. Sentadilla Búlgara a 90°</span>
+                        <span class="exercise-meta">3 x 8 reps/pierna</span>
+                    </div>
+                    <div class="exercise-details" id="j-e2">
+                        <p><strong>Ejecución:</strong> Apoya un pie atrás en un banco. Desciende de forma vertical y detén el movimiento estrictamente cuando tu rodilla delantera forme un ángulo de 90 grados.</p>
+                        <div class="cue-box"><strong>Restricción Biomecánica:</strong> Limitar el recorrido a 90° evita las fuerzas de compresión excesivas en el cuerno posterior del menisco.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('j-e3')">
+                        <span>3. Remo a una Mano con Mancuerna</span>
+                        <span class="exercise-meta">3 x 8-10 reps</span>
+                    </div>
+                    <div class="exercise-details" id="j-e3">
+                        <p><strong>Ejecución:</strong> Apoya firmemente una mano y rodilla en el banco. Jala la mancuerna dirigiendo tu codo hacia la cadera, manteniendo la espalda plana.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('j-e4')">
+                        <span>4. Paseo del Granjero (Farmer Carries)</span>
+                        <span class="exercise-meta">3 x 40 metros</span>
+                    </div>
+                    <div class="exercise-details" id="j-e4">
+                        <p><strong>Ejecución:</strong> Camina erguido dando pasos cortos y controlados sosteniendo mancuernas a los costados. Excelente transferencia a tu fuerza de agarre en escalada.</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <h2 class="section-title">Día 2: Tracción y Estabilidad Escapular</h2>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d2-e1')">
-                <span>1. Dominadas (Pull-Ups) Asistidas o Libres</span>
-                <span>4 x 6 reps</span>
-            </div>
-            <div class="exercise-details" id="d2-e1">
-                <div class="tag-container">
-                    <span class="tag">Foco: Dorsal Ancho (Transferencia a Escalada)</span>
-                    <span class="tag">Estabilidad Escapular</span>
+        <div id="day-viernes" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Viernes</h2>
+                    <span class="day-badge sport">Deporte</span>
                 </div>
-                <p><strong>Ejecución:</strong> Cuélgate de la barra. Antes de flexionar los brazos, jala los hombros hacia abajo y atrás (depresión escapular). Sube el pecho de forma estrictamente controlada sin balanceos.</p>
+                <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--ape-color-primary);">Ultimate Frisbee</h3>
+                <p class="card-subtitle">Partido nocturno de alta intensidad.</p>
+                <p style="font-size:14px; color:var(--ape-text-secondary); border-top: 1px solid var(--ape-border-soft); padding-top: 12px;">
+                    Usa el protocolo específico en la pestaña de <strong>Calentamiento</strong> antes de ingresar a la cancha.
+                </p>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d2-e2')">
-                <span>2. Sentadilla Búlgara (Rango Controlado)</span>
-                <span>3 x 8 reps/pierna</span>
-            </div>
-            <div class="exercise-details" id="d2-e2">
-                <div class="tag-container">
-                    <span class="tag">Foco: Fuerza Unilateral Piernas</span>
-                    <span class="tag alert-tag">Límite de Profundidad 90°</span>
+        <div id="day-sabado" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Sábado</h2>
+                    <span class="day-badge">Fuerza</span>
                 </div>
-                <p><strong>Ejecución:</strong> Apoya un pie atrás en un banco o caja baja. Desciende verticalmente con el pie delantero. **Detén el descenso cuando la articulación de la rodilla delantera forme un ángulo de 90 grados.**</p>
-                <p class="instruction-block"><strong>Aviso Clínico:</strong> No vayas más profundo de 90 grados para evitar fuerzas de compresión excesivas en el cuerno posterior del menisco operado.</p>
+                <p class="card-subtitle">Estabilización articular, re-centrado y control de rotación.</p>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('s-e1')">
+                        <span>1. Sentadilla a Cajón a 90°</span>
+                        <span class="exercise-meta">4 x 8 reps</span>
+                    </div>
+                    <div class="exercise-details" id="s-e1">
+                        <p><strong>Ejecución:</strong> Desciende controladamente hasta tocar sutilmente el cajón con los glúteos y vuelve a subir sin balancear el torso.</p>
+                        <div class="cue-box"><strong>Tope Mecánico Seguro:</strong> El cajón impide físicamente bajar de más, cancelando por completo el estrés meniscal y protegiendo tu hernia lumbar de giros pélvicos nocivos.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('s-e2')">
+                        <span>2. Press de Hombros de Rodillas</span>
+                        <span class="exercise-meta">3 x 8 reps/lado</span>
+                    </div>
+                    <div class="exercise-details" id="s-e2">
+                        <p><strong>Ejecución:</strong> En posición de caballero (una rodilla apoyada en el piso), empuja la mancuerna verticalmente sobre tu cabeza manteniendo el abdomen firme.</p>
+                        <div class="cue-box"><strong>Control de Core:</strong> Estar de rodillas bloquea mecánicamente tu pelvis, evitando que arques la espalda baja al empujar el peso.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('s-e3')">
+                        <span>3. Step-Ups con Descenso Excéntrico</span>
+                        <span class="exercise-meta">3 x 8 reps/pierna</span>
+                    </div>
+                    <div class="exercise-details" id="s-e3">
+                        <p><strong>Ejecución:</strong> Sube a la caja de forma normal. Al descender tu pierna trasera hacia el suelo, hazlo de forma extremadamente lenta contando de 3 a 4 segundos.</p>
+                        <div class="cue-box"><strong>Foco de Desaceleración:</strong> Este movimiento excéntrico lento entrena la capacidad de frenado necesaria para proteger tu LCA en la cancha.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-trigger" onclick="toggleExerciseDetails('s-e4')">
+                        <span>4. Press Pallof con Banda + Isométrico</span>
+                        <span class="exercise-meta">3 x 10 reps/lado</span>
+                    </div>
+                    <div class="exercise-details" id="s-e4">
+                        <p><strong>Ejecución:</strong> Sostén la liga en el centro de tu pecho y extiéndela hacia el frente. Resiste la fuerza lateral de la banda sosteniendo la posición fija por 3 segundos adelante.</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d2-e3')">
-                <span>3. Remo a una Mano con Mancuerna</span>
-                <span>3 x 8-10 reps</span>
-            </div>
-            <div class="exercise-details" id="d2-e3">
-                <div class="tag-container">
-                    <span class="tag">Foco: Espalda Media / Tracción</span>
+        <div id="day-domingo" class="day-card">
+            <div class="card">
+                <div class="day-title-container">
+                    <h2 class="day-full-name">Domingo</h2>
+                    <span class="day-badge rest">Descanso</span>
                 </div>
-                <p><strong>Ejecución:</strong> Apoya una mano y una rodilla firmemente sobre un banco plano. Con la otra mano, jala la mancuerna llevando el codo en dirección hacia tu cadera, no hacia el hombro.</p>
-                <p class="instruction-block"><strong>Cue Técnico:</strong> Mantener tres puntos de apoyo sólidos bloquea la pelvis y asegura que tu columna lumbar permanezca neutra durante el jalón.</p>
+                <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--ape-color-primary);">Recuperación Completa</h3>
+                <p class="card-subtitle">Movilidad suave, descompresión y caminatas ligeras.</p>
+                <p style="font-size:14px; color:var(--ape-text-secondary); border-top: 1px solid var(--ape-border-soft); padding-top: 12px;">
+                    Día sin cargas. Paseos tranquilos con tus perros y descanso óptimo del tejido conectivo para resetear el sistema.
+                </p>
             </div>
         </div>
 
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d2-e4')">
-                <span>4. Paseo del Granjero (Farmer Carries)</span>
-                <span>3 series x 40 metros</span>
-            </div>
-            <div class="exercise-details" id="d2-e4">
-                <div class="tag-container">
-                    <span class="tag">Foco: Agarre (Escalada) / Estabilización Central</span>
-                </div>
-                <p><strong>Ejecución:</strong> Sostén dos mancuernas a los costados del cuerpo. Camina erguido dando pasos cortos y firmes, manteniendo los hombros firmes y el abdomen activado.</p>
-                <p class="instruction-block"><strong>Beneficio:</strong> Brinda una excelente co-contracción de los músculos del core para proteger la hernia lumbar contra las fuerzas de gravedad sin flexión del torso.</p>
-            </div>
-        </div>
-
-        <h2 class="section-title">Día 3: Potencia Unilateral e Integración</h2>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d3-e1')">
-                <span>1. Sentadilla a Cajón a 90° (Box Squat)</span>
-                <span>4 x 8 reps</span>
-            </div>
-            <div class="exercise-details" id="d3-e1">
-                <div class="tag-container">
-                    <span class="tag">Foco: Fuerza de Empuje Bilateral</span>
-                    <span class="tag alert-tag">Sustituye Sentadilla Profunda</span>
-                </div>
-                <p><strong>Ejecución:</strong> Usa una caja de step-up o banco graduado a una altura exacta donde, al sentarte, tus rodillas formen un ángulo de 90 grados. Baja lentamente, toca el cajón suavemente con tus glúteos sin perder tensión y vuelve a subir.</p>
-                <p class="instruction-block"><strong>Seguridad Médica:</strong> El cajón actúa como un tope físico indestructible. Evita por completo la flexión meniscal profunda y el giro pélvico nocivo para la hernia discal.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d3-e2')">
-                <span>2. Press de Hombros de Rodillas (Half-Kneeling)</span>
-                <span>3 x 8 reps/lado</span>
-            </div>
-            <div class="exercise-details" id="d3-e2">
-                <div class="tag-container">
-                    <span class="tag">Foco: Fuerza del Hombro / Estabilidad del Tronco</span>
-                </div>
-                <p><strong>Ejecución:</strong> Coloca una rodilla en el suelo y el otro pie al frente (posición de caballero). Sostén la mancuerna del lado de la rodilla apoyada y empújala verticalmente sobre tu cabeza.</p>
-                <p class="instruction-block"><strong>Mecánica APE:</strong> La postura de rodillas bloquea la pelvis dinámicamente, impidiendo que arques la espalda baja al empujar hacia arriba, protegiendo tus discos.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d3-e3')">
-                <span>3. Step-Ups Controlados en Caja Baja</span>
-                <span>3 x 8 reps/pierna</span>
-            </div>
-            <div class="exercise-details" id="d3-e3">
-                <div class="tag-container">
-                    <span class="tag">Foco: Fuerza Excéntrica de Rodilla</span>
-                </div>
-                <p><strong>Ejecución:</strong> Sube a una caja de step-up de altura media. Al bajar la pierna trasera, hazlo de forma extremadamente lenta (cuenta 3 a 4 segundos completos antes de tocar el suelo).</p>
-                <p class="instruction-block"><strong>Objetivo Ultimate:</strong> Entrena la capacidad de frenado y absorción de impactos en los tendones que rodean tu LCA de manera lineal y segura.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('d3-e4')">
-                <span>4. Press Pallof con Banda + Isométrico</span>
-                <span>3 x 10 reps/lado</span>
-            </div>
-            <div class="exercise-details" id="d3-e4">
-                <div class="tag-container">
-                    <span class="tag">Foco: Anti-Rotación del Core (Blindaje Lumbar)</span>
-                </div>
-                <p><strong>Ejecución:</strong> Sujeta una liga a la altura del pecho. Aléjate para generar tensión, colócate de lado, junta las manos en el pecho y extiéndelas hacia el frente. Sostén 3 segundos adelante resistiendo la tracción de la liga antes de regresar.</p>
-                <p class="instruction-block"><strong>Uso en Frisbee:</strong> Entrena la musculatura profunda del torso para frenar las rotaciones bruscas que ocurren al lanzar el disco de lado, protegiendo tu hernia.</p>
-            </div>
-        </div>
     </div>
 
-    <div id="calentamiento" class="tab-content">
+    <div id="calentamientos" class="tab-view">
         
-        <h2 class="section-title">A. Calentamiento General de Gimnasio (8-10 min)</h2>
-        <div class="alert-box" style="border-left-color: var(--green);">
-            Realizar siempre antes de iniciar el Día 1, 2 o 3 de Fuerza.
-        </div>
-        <ul>
-            <li><strong>Cardio Ligero (5 min):</strong> Elíptica o caminadora a ritmo suave para elevar la temperatura corporal general.</li>
-            <li><strong>Bird Dogs (2 series x 8 reps/lado):</strong> Activa erectores y estabilizadores lumbares sin compresión discal.</li>
-            <li><strong>Puentes de Glúteo (2 series x 10 reps - 2s retención arriba):</strong> Despierta los glúteos atrofiados por las horas sentados.</li>
-            <li><strong>Band Pull-Aparts (2 series x 12 reps):</strong> Moviliza y estabiliza la cintura escapular posterior con liga.</li>
-        </ul>
-
-        <h2 class="section-title">B. Calentamiento Específico: Escalada (Roca/Bouldering)</h2>
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('cal-esc')">
-                <span>Ver Rutina para Escalada</span>
-                <span>3 Ejercicios</span>
-            </div>
-            <div class="exercise-details" id="cal-esc">
-                <p><strong>1. Movilidad de Cadera 90/90 (1-2 min continuos):</strong> Transiciones lentas de cadera sentado en el suelo para lubricar la articulación sin sobrecargar la zona lumbar.</p>
-                <p><strong>2. Rotaciones Externas con Liga (2 x 12 reps por lado):</strong> Codo pegado a la costilla a 90°, rota el antebrazo hacia afuera para activar el manguito rotador.</p>
-                <p><strong>3. Suspensiones Activas Descargadas en Hangboard (3-4 series x 10 seg):</strong> Sostén las presas grandes con los pies apoyados en el suelo o caja cargando solo el 50% de tu peso corporal para calentar las poleas de los dedos de forma segura.</p>
-            </div>
+        <div class="card">
+            <h2 class="card-title">Gimnasio (General)</h2>
+            <p class="card-subtitle">Ejecutar antes de las sesiones de fuerza (8-10 min)</p>
+            <ul class="bullet-list">
+                <li><strong>Cardio (5 min):</strong> Elíptica o caminadora a ritmo suave para aumentar el flujo sanguíneo global.</li>
+                <li><strong>Bird Dogs (2 x 8 reps/lado):</strong> Estabilización de la columna en posición neutra.</li>
+                <li><strong>Puentes de Glúteo (2 x 10 reps con 2s de pausa arriba):</strong> Activación de la cadera posterior.</li>
+                <li><strong>Band Pull-Aparts (2 x 12 reps):</strong> Preparación de la cintura escapular con liga.</li>
+            </ul>
         </div>
 
-        <h2 class="section-title">C. Calentamiento Específico: Ultimate Frisbee (Campo)</h2>
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('cal-fris')">
-                <span>Ver Rutina para la Cancha</span>
-                <span>4 Bloques</span>
-            </div>
-            <div class="exercise-details" id="cal-fris">
-                <p><strong>1. Movilidad Dinámica Lineal (10 metros ida y vuelta):</strong> Caminata llevando rodillas al pecho + desplantes reversos muy cortos y continuos caminando hacia atrás.</p>
-                <p><strong>2. Rotaciones Torácicas en Desplante Bajo (6 reps/lado):</strong> Una rodilla al suelo, manos tras la nuca y gira la espalda alta hacia el lado de la pierna delantera. Gana rango torácico y evita que la lumbar rote bruscamente en los pivotes.</p>
-                <p><strong>3. Caídas Unilaterales de Control (Snap Downs - 2 x 5 reps/pierna):</strong> Párate de puntas, déjate caer explosivamente aterrizando en una sola pierna (foco en rodilla derecha) manteniendo perfecta alineación y estabilidad por 2 segundos.</p>
-                <p><strong>4. Lanzamientos Progresivos (5 min):</strong> Pases a corta distancia con compañero incrementando gradualmente la intensidad del pivote y la distancia del disco.</p>
-            </div>
+        <div class="card">
+            <h2 class="card-title">Escalada (Específico)</h2>
+            <p class="card-subtitle">Preparación estructural para bouldering</p>
+            <ul class="bullet-list">
+                <li><strong>Movilidad 90/90 (1-2 min):</strong> Transiciones de cadera controladas en el suelo para ganar apertura sin estresar la lumbar.</li>
+                <li><strong>Rotaciones Externas con Liga (2 x 12 reps/lado):</strong> Codo a 90° pegado al cuerpo, rotando el antebrazo hacia afuera.</li>
+                <li><strong>Suspensiones Descargadas (3-4 series x 10 seg):</strong> Sostén presas grandes en hangboard manteniendo los pies firmes en el suelo, soportando solo el 50% de tu peso corporal.</li>
+            </ul>
         </div>
+
+        <div class="card">
+            <h2 class="card-title">Ultimate Frisbee (Campo)</h2>
+            <p class="card-subtitle">Preparación nerviosa y mecánica de frenado</p>
+            <ul class="bullet-list">
+                <li><strong>Movilidad Dinámica (10m):</strong> Caminata llevando rodillas al pecho + desplantes reversos cortos continuos en marcha atrás.</li>
+                <li><strong>Rotaciones Torácicas en Desplante Bajo (6 reps/lado):</strong> Rodilla en el piso, manos tras la nuca, rota la espalda media para no forzar el giro en la zona lumbar con hernia.</li>
+                <li><strong>Snap Downs Unilaterales (2 x 5 reps/pierna):</strong> Caídas desde puntas de pie aterrizando en una pierna. Sostén congelado por 2 segundos cuidando que la rodilla no colapse hacia adentro.</li>
+                <li><strong>Lanzamientos Progresivos (5 min):</strong> Pases pautados incrementando de forma estrictamente gradual el pivote y la distancia.</li>
+            </ul>
+        </div>
+
     </div>
 
-    <div id="vuelta-calma" class="tab-content">
-        <div class="alert-box" style="border-left-color: var(--green);">
-            <strong>Higiene Lumbar Estricta:</strong> Queda prohibido doblar la espalda baja intentando tocar la punta de los pies de pie. Ejecuta esta rutina limpia de flexión lumbar para relajar el sistema nervioso.
+    <div id="descompresion" class="tab-view">
+        
+        <div class="card">
+            <h2 class="card-title">Post-Esfuerzo (5 min)</h2>
+            <p class="card-subtitle">Rutina limpia de flexión lumbar para desactivar el estado de alerta muscular de forma segura.</p>
+
+            <div class="exercise-item">
+                <div class="exercise-trigger" onclick="toggleExerciseDetails('vc1')">
+                    <span>1. Respiración de Cocodrilo</span>
+                    <span class="exercise-meta">1.5 Minutos</span>
+                </div>
+                <div class="exercise-details" id="vc1">
+                    <p>Acuéstate boca abajo con la frente apoyada sobre tus manos. Inhala profundo por la nariz expandiendo tu abdomen contra el piso durante 4 segundos. Exhala lento por la boca en 6 segundos.</p>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-trigger" onclick="toggleExerciseDetails('vc2')">
+                    <span>2. Flexores de Cadera en Desplante Bajo</span>
+                    <span class="exercise-meta">1 Min por lado</span>
+                </div>
+                <div class="exercise-details" id="vc2">
+                    <p>Posición de caballero con torso vertical. Aprieta con fuerza el glúteo de la pierna apoyada en el piso y empuja sutilmente la pelvis adelante sin arquear la espalda baja. Libera el psoas de forma segura.</p>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-trigger" onclick="toggleExerciseDetails('vc3')">
+                    <span>3. Estiramiento de Glúteo Supino</span>
+                    <span class="exercise-meta">45 seg por lado</span>
+                </div>
+                <div class="exercise-details" id="vc3">
+                    <p>Acostado boca arriba con la espalda completamente plana en el piso. Cruza el tobillo sobre la rodilla opuesta (Figura 4) y jala suavemente el muslo hacia tu pecho. Estira la cadera protegiendo la columna con el piso.</p>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-trigger" onclick="toggleExerciseDetails('vc4')">
+                    <span>4. Apertura Pectoral en Pared</span>
+                    <span class="exercise-meta">30 seg por lado</span>
+                </div>
+                <div class="exercise-details" id="vc4">
+                    <p>Apoya el antebrazo a 90° en una pared o viga con el codo a la altura del hombro. Rota sutilmente tu torso hacia el lado opuesto para abrir la musculatura del pecho tras el esfuerzo acumulado.</p>
+                </div>
+            </div>
         </div>
 
-        <h2 class="section-title">Secuencia de Recuperación Post-Esfuerzo (5 min)</h2>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('vc-e1')">
-                <span>1. Respiración de Cocodrilo</span>
-                <span>1.5 Minutos</span>
-            </div>
-            <div class="exercise-details" id="vc-e1">
-                <p><strong>Ejecución:</strong> Acuéstate boca abajo en el suelo con la frente apoyada sobre tus manos. Inhala profundamente por la nariz durante 4 segundos expandiendo tu abdomen bajo y zona lumbar contra el suelo. Exhala lento por la boca en 6 segundos.</p>
-                <p class="instruction-block"><strong>Beneficio APE:</strong> Descomprime neumáticamente la columna de forma pasiva y estimula el sistema parasimpático para apagar la alerta post-ejercicio.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('vc-e2')">
-                <span>2. Flexores de Cadera en Posición Neutra</span>
-                <span>1 Min por lado</span>
-            </div>
-            <div class="exercise-details" id="vc-e2">
-                <p><strong>Ejecución:</strong> Posición de desplante bajo con una rodilla al suelo. Mantén tu torso vertical. Aprieta sólidamente el glúteo de la pierna apoyada empujando levemente la pelvis adelante sin arquear la espalda baja.</p>
-                <p class="instruction-block"><strong>Beneficio APE:</strong> Libera la tensión del psoas acumulada por las horas en posición sentada, eliminando la tracción nociva sobre tus vértebras lumbares.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('vc-e3')">
-                <span>3. Estiramiento de Glúteo Supino (Figura 4)</span>
-                <span>45 seg por lado</span>
-            </div>
-            <div class="exercise-details" id="vc-e3">
-                <p><strong>Ejecución:</strong> Acostado boca arriba con la espalda perfectamente plana en el suelo. Cruza el tobillo derecho sobre la rodilla izquierda. Abraza por detrás tu muslo izquierdo jalándolo con suavidad hacia tu pecho.</p>
-                <p class="instruction-block"><strong>Beneficio APE:</strong> Libera la musculatura profunda de la cadera aislando el movimiento con soporte rígido en el piso, impidiendo cualquier flexión dañina en los discos.</p>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <div class="exercise-header" onclick="toggleEx('vc-e4')">
-                <span>4. Apertura Pectoral/Axilar en Pared</span>
-                <span>30 seg por lado</span>
-            </div>
-            <div class="exercise-details" id="vc-e4">
-                <p><strong>Ejecución:</strong> Apoya el antebrazo verticalmente en una pared o viga con el codo a 90 grados a la altura del hombro. Gira suavemente tu torso hacia el lado opuesto hasta sentir apertura en el pectoral.</p>
-                <p class="instruction-block"><strong>Beneficio APE:</strong> Reduce la retracción de hombros provocada por la fatiga de la escalada o los lanzamientos, centrando de nuevo la articulación.</p>
-            </div>
-        </div>
     </div>
 
     <script>
-        function switchTab(tabId) {
-            // Desactivar todas las pestañas y contenidos
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        function showMainTab(tabId, btn) {
+            // Desactivar todas las vistas de pestañas principales y botones nav
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
             
-            // Activar la seleccionada
-            event.target.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
+            // Activar la pestaña y el botón seleccionado
+            const targetTab = document.getElementById(tabId);
+            if (targetTab && btn) {
+                targetTab.classList.add('active');
+                btn.classList.add('active');
+            }
+            
+            // Scroll seguro a la parte superior (Apto para archivos locales)
+            if (window.scrollTo) {
+                try {
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                } catch (e) {
+                    window.scrollTo(0, 0);
+                }
+            }
         }
 
-        function toggleEx(id) {
-            var el = document.getElementById(id);
-            if (el.style.display === "block") {
-                el.style.display = "none";
-            } else {
-                // Opcional: Cierra otros abiertos para mejor visualización en móvil
-                el.style.display = "block";
+        function switchDay(dayId, btn) {
+            // Desactivar todas las tarjetas de día y botones del selector horizontal
+            document.querySelectorAll('.day-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.day-tab').forEach(tab => tab.classList.remove('active'));
+            
+            // Activar el día y botón seleccionado
+            const targetDay = document.getElementById(dayId);
+            if (targetDay && btn) {
+                targetDay.classList.add('active');
+                btn.classList.add('active');
+            }
+        }
+
+        function toggleExerciseDetails(id) {
+            // Alternancia basada puramente en clases (Cero lecturas inline)
+            const element = document.getElementById(id);
+            if (element) {
+                element.classList.toggle('active');
             }
         }
     </script>
