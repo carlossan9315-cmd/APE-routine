@@ -32,9 +32,9 @@
             font-family: var(--ape-font-primary);
             background-color: var(--ape-bg-main);
             color: var(--ape-text-primary);
-            max-width: 430px; /* Diseño estricto iPhone-first */
+            max-width: 430px; /* iPhone-first strict layout */
             margin: 0 auto;
-            padding: 20px 15px 100px 15px; /* Espacio para nav inferior */
+            padding: 20px 15px 100px 15px; 
             -webkit-font-smoothing: antialiased;
         }
 
@@ -83,14 +83,14 @@
             padding: 8px 12px;
             border-radius: var(--ape-radius-button);
             transition: var(--ape-transition-fast);
-            min-height: 44px; /* Ergonomía táctil */
+            min-height: 44px;
         }
         .nav-btn.active {
             color: var(--ape-bg-card);
             background-color: var(--ape-color-primary);
         }
 
-        /* MANEJO DE VISTAS PRINCIPALES */
+        /* MANEJO DE VISTAS */
         .tab-view {
             display: none;
         }
@@ -130,7 +130,6 @@
             color: #FFFFFF;
         }
 
-        /* FILTRADO DE TARJETAS DE DÍA */
         .day-card {
             display: none;
         }
@@ -138,7 +137,7 @@
             display: block;
         }
 
-        /* TARJETAS ESTILO PREMIUM */
+        /* TARJETAS */
         .card {
             background-color: var(--ape-bg-card);
             border-radius: var(--ape-radius-card);
@@ -171,14 +170,8 @@
             background-color: var(--ape-border-soft);
             color: var(--ape-color-primary);
         }
-        .day-badge.sport {
-            background-color: #EBF8FF;
-            color: var(--ape-color-primary-light);
-        }
-        .day-badge.rest {
-            background-color: #F0FDF4;
-            color: #15803D;
-        }
+        .day-badge.sport { background-color: #EBF8FF; color: var(--ape-color-primary-light); }
+        .day-badge.rest { background-color: #F0FDF4; color: #15803D; }
 
         .card-subtitle {
             font-size: 14px;
@@ -187,7 +180,7 @@
             line-height: 1.4;
         }
 
-        /* ACORDEÓN DE EJERCICIOS CON CLASES DE ESTADO */
+        /* ACORDEÓN DE EJERCICIOS */
         .exercise-item {
             border-top: 1px solid var(--ape-border-soft);
             padding: 16px 0;
@@ -211,7 +204,6 @@
             font-weight: 600;
         }
         
-        /* Modificación crítica de estabilidad interactiva */
         .exercise-details {
             display: none;
             padding-top: 12px;
@@ -220,12 +212,11 @@
             line-height: 1.6;
         }
         .exercise-details.active {
-            display: block; /* Controlado de forma segura por JS */
+            display: block;
         }
         
-        .exercise-details strong {
-            color: var(--ape-text-primary);
-        }
+        .exercise-details strong { color: var(--ape-text-primary); }
+        
         .cue-box {
             background-color: var(--ape-bg-main);
             border-radius: var(--ape-radius-secondary);
@@ -235,11 +226,33 @@
             border-left: 3px solid var(--ape-color-primary);
         }
 
-        /* LISTAS */
-        .bullet-list {
-            list-style: none;
-            margin-top: 10px;
+        /* BOTÓN DE BÚSQUEDA PREMIUM */
+        .search-action-container {
+            margin-top: 12px;
         }
+
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--ape-color-primary-light);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--ape-radius-button);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--ape-transition-fast);
+            cursor: pointer;
+        }
+        .video-btn:hover {
+            opacity: 0.9;
+        }
+
+        .bullet-list { list-style: none; margin-top: 10px; }
         .bullet-list li {
             position: relative;
             padding-left: 18px;
@@ -310,8 +323,13 @@
                         <span class="exercise-meta">4 x 6-8 reps</span>
                     </div>
                     <div class="exercise-details" id="m-e1">
-                        <p><strong>Ejecución:</strong> Apoya la espalda alta en un banco o caja de step-up. Eleva la cadera empujando firmemente con los talones hasta alinear el torso con tus muslos.</p>
-                        <div class="cue-box"><strong>Razón Biomecánica:</strong> Cero compresión vertical sobre la hernia discal. Máxima activación de isquiotibiales y glúteos para dar estabilidad trasera a tu LCA.</div>
+                        <p><strong>Ejecución:</strong> Apoya la espalda alta en un banco o caja. Eleva la cadera empujando firmemente con los talones hasta alinear el torso con tus muslos.</p>
+                        <div class="cue-box"><strong>Razón Biomecánica:</strong> Cero compresión vertical sobre la hernia discal. Máxima activación posterior para tu LCA.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=how+to+dumbbell+hip+thrust+correct+form" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -322,7 +340,12 @@
                     </div>
                     <div class="exercise-details" id="m-e2">
                         <p><strong>Ejecución:</strong> Acostado boca arriba en un banco plano. Baja las mancuernas de forma controlada manteniendo los codos a 45 grados respecto a las costillas.</p>
-                        <div class="cue-box"><strong>Criterio Técnico:</strong> Junta activamente las escápulas contra el banco al descender para centrar y proteger la articulación del hombro.</div>
+                        <div class="cue-box"><strong>Criterio Técnico:</strong> Junta las escápulas contra el banco al descender para proteger la articulación del hombro.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=dumbbell+bench+press+correct+form+45+degree" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -332,8 +355,13 @@
                         <span class="exercise-meta">3 x 8 reps/pierna</span>
                     </div>
                     <div class="exercise-details" id="m-e3">
-                        <p><strong>Ejecución:</strong> Da un paso controlado hacia atrás descendiendo la rodilla posterior. Mantén la rodilla delantera alineada de forma recta con tu tobillo.</p>
-                        <div class="cue-box"><strong>Nota de Seguridad:</strong> El vector de movimiento hacia atrás minimiza las fuerzas de cizallamiento en la rótula, protegiendo tus meniscos.</div>
+                        <p><strong>Ejecución:</strong> Da un paso controlado hacia atrás descendiendo la rodilla posterior. Mantén la rodilla delantera alineada recta con tu tobillo.</p>
+                        <div class="cue-box"><strong>Nota de Seguridad:</strong> El movimiento hacia atrás minimiza las fuerzas de cizallamiento en la rótula, protegiendo tus meniscos.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=reverse+lunge+correct+form+tutorial" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -343,8 +371,13 @@
                         <span class="exercise-meta">3 x 30-45 seg</span>
                     </div>
                     <div class="exercise-details" id="m-e4">
-                        <p><strong>Ejecución:</strong> Sostén una postura estática en línea recta desde tus talones hasta la cabeza en el banco romano. Mantén el abdomen y glúteos compactos.</p>
-                        <div class="cue-box"><strong>Protección Lumbar:</strong> Fuerza pura de la cadena posterior sin realizar movimientos dinámicos de flexión o extensión en los discos.</div>
+                        <p><strong>Ejecución:</strong> Sostén una postura estática en línea recta desde tus talones hasta la cabeza en el banco romano. Mantén el abdomen compacto.</p>
+                        <div class="cue-box"><strong>Protección Lumbar:</strong> Fuerza pura de la cadena posterior sin realizar movimientos dinámicos de flexión en los discos.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=back+extension+isometric+hold+form" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -379,6 +412,11 @@
                     </div>
                     <div class="exercise-details" id="j-e1">
                         <p><strong>Ejecución:</strong> Inicia cada repetición deprimiendo las escápulas (jalando los hombros lejos de las orejas) antes de flexionar los brazos. Sube sin balanceos.</p>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=scapular+pull+up+to+full+pull+up+tutorial" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -388,8 +426,13 @@
                         <span class="exercise-meta">3 x 8 reps/pierna</span>
                     </div>
                     <div class="exercise-details" id="j-e2">
-                        <p><strong>Ejecución:</strong> Apoya un pie atrás en un banco. Desciende de forma vertical y detén el movimiento estrictamente cuando tu rodilla delantera forme un ángulo de 90 grados.</p>
+                        <p><strong>Ejecución:</strong> Apoya un pie atrás en un banco. Desciende verticalmente y detén el movimiento cuando tu rodilla delantera forme un ángulo de 90 grados.</p>
                         <div class="cue-box"><strong>Restricción Biomecánica:</strong> Limitar el recorrido a 90° evita las fuerzas de compresión excesivas en el cuerno posterior del menisco.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=bulgarian+split+squat+correct+form+90+degrees" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -400,6 +443,11 @@
                     </div>
                     <div class="exercise-details" id="j-e3">
                         <p><strong>Ejecución:</strong> Apoya firmemente una mano y rodilla en el banco. Jala la mancuerna dirigiendo tu codo hacia la cadera, manteniendo la espalda plana.</p>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=one+arm+dumbbell+row+correct+form+to+hip" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -410,6 +458,11 @@
                     </div>
                     <div class="exercise-details" id="j-e4">
                         <p><strong>Ejecución:</strong> Camina erguido dando pasos cortos y controlados sosteniendo mancuernas a los costados. Excelente transferencia a tu fuerza de agarre en escalada.</p>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=farmer+walk+exercise+correct+form" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -423,9 +476,6 @@
                 </div>
                 <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--ape-color-primary);">Ultimate Frisbee</h3>
                 <p class="card-subtitle">Partido nocturno de alta intensidad.</p>
-                <p style="font-size:14px; color:var(--ape-text-secondary); border-top: 1px solid var(--ape-border-soft); padding-top: 12px;">
-                    Usa el protocolo específico en la pestaña de <strong>Calentamiento</strong> antes de ingresar a la cancha.
-                </p>
             </div>
         </div>
 
@@ -444,7 +494,12 @@
                     </div>
                     <div class="exercise-details" id="s-e1">
                         <p><strong>Ejecución:</strong> Desciende controladamente hasta tocar sutilmente el cajón con los glúteos y vuelve a subir sin balancear el torso.</p>
-                        <div class="cue-box"><strong>Tope Mecánico Seguro:</strong> El cajón impide físicamente bajar de más, cancelando por completo el estrés meniscal y protegiendo tu hernia lumbar de giros pélvicos nocivos.</div>
+                        <div class="cue-box"><strong>Tope Mecánico Seguro:</strong> El cajón impide físicamente bajar de más, cancelando por completo el estrés meniscal y protegiendo tu hernia lumbar.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=box+squat+correct+form+tutorial" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -456,6 +511,11 @@
                     <div class="exercise-details" id="s-e2">
                         <p><strong>Ejecución:</strong> En posición de caballero (una rodilla apoyada en el piso), empuja la mancuerna verticalmente sobre tu cabeza manteniendo el abdomen firme.</p>
                         <div class="cue-box"><strong>Control de Core:</strong> Estar de rodillas bloquea mecánicamente tu pelvis, evitando que arques la espalda baja al empujar el peso.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=half+kneeling+dumbbell+shoulder+press+form" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -467,6 +527,11 @@
                     <div class="exercise-details" id="s-e3">
                         <p><strong>Ejecución:</strong> Sube a la caja de forma normal. Al descender tu pierna trasera hacia el suelo, hazlo de forma extremadamente lenta contando de 3 a 4 segundos.</p>
                         <div class="cue-box"><strong>Foco de Desaceleración:</strong> Este movimiento excéntrico lento entrena la capacidad de frenado necesaria para proteger tu LCA en la cancha.</div>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=eccentric+step+down+exercise+correct+form" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -477,6 +542,11 @@
                     </div>
                     <div class="exercise-details" id="s-e4">
                         <p><strong>Ejecución:</strong> Sostén la liga en el centro de tu pecho y extiéndela hacia el frente. Resiste la fuerza lateral de la banda sosteniendo la posición fija por 3 segundos adelante.</p>
+                        <div class="search-action-container">
+                            <a href="https://www.youtube.com/results?search_query=pallof+press+correct+form+tutorial" target="_blank" rel="noopener noreferrer" class="video-btn">
+                                <span>🔍 Buscar ejemplos en YouTube</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -504,7 +574,7 @@
             <h2 class="card-title">Gimnasio (General)</h2>
             <p class="card-subtitle">Ejecutar antes de las sesiones de fuerza (8-10 min)</p>
             <ul class="bullet-list">
-                <li><strong>Cardio (5 min):</strong> Elíptica o caminadora a ritmo suave para aumentar el flujo sanguíneo global.</li>
+                <li><strong>Cardio (5 min):</strong> Elíptica o caminadora a ritmo suave.</li>
                 <li><strong>Bird Dogs (2 x 8 reps/lado):</strong> Estabilización de la columna en posición neutra.</li>
                 <li><strong>Puentes de Glúteo (2 x 10 reps con 2s de pausa arriba):</strong> Activación de la cadera posterior.</li>
                 <li><strong>Band Pull-Aparts (2 x 12 reps):</strong> Preparación de la cintura escapular con liga.</li>
@@ -585,18 +655,15 @@
 
     <script>
         function showMainTab(tabId, btn) {
-            // Desactivar todas las vistas de pestañas principales y botones nav
             document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
             
-            // Activar la pestaña y el botón seleccionado
             const targetTab = document.getElementById(tabId);
             if (targetTab && btn) {
                 targetTab.classList.add('active');
                 btn.classList.add('active');
             }
             
-            // Scroll seguro a la parte superior (Apto para archivos locales)
             if (window.scrollTo) {
                 try {
                     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -607,11 +674,9 @@
         }
 
         function switchDay(dayId, btn) {
-            // Desactivar todas las tarjetas de día y botones del selector horizontal
             document.querySelectorAll('.day-card').forEach(card => card.classList.remove('active'));
             document.querySelectorAll('.day-tab').forEach(tab => tab.classList.remove('active'));
             
-            // Activar el día y botón seleccionado
             const targetDay = document.getElementById(dayId);
             if (targetDay && btn) {
                 targetDay.classList.add('active');
@@ -620,7 +685,6 @@
         }
 
         function toggleExerciseDetails(id) {
-            // Alternancia basada puramente en clases (Cero lecturas inline)
             const element = document.getElementById(id);
             if (element) {
                 element.classList.toggle('active');
